@@ -1,0 +1,263 @@
+<!doctype html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIxSuture: Automatic Surgical Video Tracking</title>
+  <meta name="description" content="The AIxSuture project develops automatic tracking of surgical instruments and the surgeon&#39;s hands in surgical video.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIxSuture: Automatic Surgical Video Tracking">
+  <meta property="og:description" content="The AIxSuture project develops automatic tracking of surgical instruments and the surgeon&#39;s hands in surgical video.">
+  <meta property="og:url" content="https://psilling.github.io/surgical-tracking-demo/">
+  <meta property="og:image" content="https://psilling.github.io/surgical-tracking-demo/assets/img/visual1_hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/style.css?v=1374e4a4b6">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+  <!-- Line icons on a 24-unit grid; <svg class="icon"> sets stroke="currentColor" and fill="none". -->
+  <symbol id="icon-video" viewBox="0 0 24 24">
+    <rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/>
+    <path d="M15.5 10.5l5.5-3v9l-5.5-3"/>
+  </symbol>
+  <symbol id="icon-outline" viewBox="0 0 24 24">
+    <path d="M5 8.5 11.5 4l7.5 3.5-1.5 9.5-9 3z"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="5" cy="8.5" r="2"/>
+      <circle cx="11.5" cy="4" r="2"/>
+      <circle cx="19" cy="7.5" r="2"/>
+      <circle cx="17.5" cy="17" r="2"/>
+      <circle cx="8.5" cy="20" r="2"/>
+    </g>
+  </symbol>
+  <symbol id="icon-identity" viewBox="0 0 24 24">
+    <rect x="1.5" y="3.5" width="6" height="8" rx="1.2"/>
+    <rect x="9" y="3.5" width="6" height="8" rx="1.2"/>
+    <rect x="16.5" y="3.5" width="6" height="8" rx="1.2"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="3.9" cy="8.6" r="1.5"/>
+      <circle cx="12" cy="7.3" r="1.5"/>
+      <circle cx="20" cy="6.4" r="1.5"/>
+    </g>
+    <path d="M2.5 17.5h18M18 15l2.5 2.5-2.5 2.5"/>
+  </symbol>
+  <symbol id="icon-needle" viewBox="0 0 24 24">
+    <path d="M5 13a7 7 0 0 1 14 0l-1.2 2.2"/>
+    <path d="M5 13c0 3.5 2.5 6 6 6s5.5 1 7 2.5" stroke-width="1.2" stroke-dasharray="2 1.8"/>
+  </symbol>
+  <symbol id="icon-assessment" viewBox="0 0 24 24">
+    <path d="M3.5 3.5v17h17"/>
+    <path d="M8.5 16.5v-4M13 16.5v-7M17.5 16.5V7" stroke-width="3"/>
+  </symbol>
+  <symbol id="icon-phases" viewBox="0 0 24 24">
+    <path d="M3 13h5M11 13h3M17 13h4" stroke-width="4"/>
+    <path d="M3 7.5h3.5M11 7.5h2M17 7.5h3" stroke-width="1.5"/>
+    <path d="M2.5 19.5h19" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="icon-review" viewBox="0 0 24 24">
+    <rect x="3" y="3.5" width="18" height="12.5" rx="2"/>
+    <path d="M10.5 7.25v5.5l4.5-2.75z" fill="currentColor"/>
+    <path d="M3 20.5h18"/>
+    <circle cx="14" cy="20.5" r="1.9" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-annotation" viewBox="0 0 24 24">
+    <path d="M15.5 4.5l4 4-11 11-4.5.5.5-4.5z"/>
+    <path d="M13.5 6.5l4 4"/>
+  </symbol>
+  <symbol id="icon-question" viewBox="0 0 24 24">
+    <path d="M4 5.5h16A1.5 1.5 0 0 1 21.5 7v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/>
+    <path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.3"/>
+    <circle cx="12" cy="14.6" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="icon-algorithms" viewBox="0 0 24 24">
+    <circle cx="6" cy="6" r="2.5"/>
+    <circle cx="18" cy="6" r="2.5"/>
+    <circle cx="12" cy="18" r="2.5"/>
+    <path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/>
+  </symbol>
+  <symbol id="icon-together" viewBox="0 0 24 24">
+    <circle cx="9" cy="12" r="6"/>
+    <circle cx="15" cy="12" r="6"/>
+    <path d="M10.4 12.1l1.2 1.3 2.1-2.6"/>
+  </symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24">
+    <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+    <path d="M3.5 7l8.5 6.5L20.5 7"/>
+  </symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="hero" style="background-image: url('assets/background/motion_trails.png')">
+  <div class="wrap hero-inner">
+    <h1><span class="hero-project">AIxSuture</span><span class="visually-hidden">: </span>Automatic Surgical Video Tracking</h1>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Sections">
+  <div class="wrap site-nav-inner">    <a href="#tracking">Tracking</a>    <a href="#dataset">Dataset</a>    <a href="#results">Results</a>    <a href="#applications">Applications</a>    <a href="#collaboration">Working together</a>    <a href="#contact">Contact</a>  </div>
+</nav>
+
+<main id="main">
+  <section class="band intro" aria-label="Introduction">
+    <div class="wrap">      <p class="lead">The AIxSuture project develops automatic tracking of surgical instruments and the surgeon's hands in surgical video. It builds on the earlier AIxSuture study (<a href="https://doi.org/10.1007/s11548-024-03093-3">Hoffmann et al., IJCARS 2024</a>), in which surgeons rated videos of students suturing at Uniklinik RWTH Aachen using Objective Structured Assessment of Technical Skills (OSATS).</p>      <p>Our current work replaces direct OSATS prediction with explicit motion tracking of the instruments, needle and hands, which can be related to specific OSATS categories such as time and motion or instrument handling. Tracking also supports other analyses such as phase recognition.</p>      <p>We have built an annotated video dataset from the AIxSuture recordings and a tracking model trained on it. We are looking for clinical partners who want to analyse their own recordings, in suturing or in other open or minimally invasive tasks.</p>      <ul class="affiliations" aria-label="Affiliations">        <li><a href="https://www.fit.vut.cz/.en"><img src="assets/logo/FIT_BUT_Logo.svg" width="642" height="132" alt="Faculty of Information Technology, Brno University of Technology"></a></li>        <li><a href="https://www.ukaachen.de/"><img src="assets/logo/Universit%C3%A4tsklinikum_Aachen_Logo.svg" width="801" height="234" alt="Uniklinik RWTH Aachen"></a></li>      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="tracking" aria-labelledby="tracking-heading">
+    <div class="wrap">
+      <h2 id="tracking-heading">Current tracking system</h2>
+      <ul class="cards cards-4">  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-video"/></svg></span>
+    <h3>Standard video</h3>
+    <p>The input is ordinary video from a single conventional camera; no additional sensors or markers are needed.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-outline"/></svg></span>
+    <h3>Outlines and keypoints</h3>
+    <p>Every instrument, the needle and both hands are outlined in each frame, with keypoints such as instrument tips.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-identity"/></svg></span>
+    <h3>Identity over time</h3>
+    <p>Each object keeps one identity throughout a recording, even when the object is occluded or temporarily leaves the field of view.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-needle"/></svg></span>
+    <h3>Thin structures</h3>
+    <p>The needle is only about five pixels wide in full-HD video. The model and its training were adapted so that such thin structures are not lost.</p>
+  </li></ul>
+      <figure class="figure figure-wide">
+  <img src="assets/img/visual1_hero.png" width="3200" height="969" alt="A video frame of a suturing exercise on a practice pad, and the same frame with the model&#39;s coloured outlines, keypoints and labels on the scissors, needle holder, tweezers, needle and both hands." loading="lazy" decoding="async">
+  <figcaption>Input frame (left) and model output (right): instruments, needle and hands are segmented, their keypoints localised and their identities tracked.</figcaption>
+</figure>
+      <figure class="figure video-pair">
+        <div class="video-grid">          <video src="assets/video/visual2a_tracking_clip.mp4" poster="assets/img/visual2a_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="First validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>          <video src="assets/video/visual2b_tracking_clip.mp4" poster="assets/img/visual2b_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="Second validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>        </div>
+        <figcaption>Model output on two validation videos.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="dataset" aria-labelledby="dataset-heading">
+    <div class="wrap">
+      <h2 id="dataset-heading">AIxSuture dataset</h2>
+      <p>Our dataset adds manual annotations to videos from the AIxSuture study. In each annotated frame, every instrument, the needle and both hands have a mask and keypoints marked as visible or hidden. Objects of the same class in one frame, such as a second needle, are annotated as separate objects and maintain their identity.</p>
+      <figure class="figure ">
+  <img src="assets/img/visual4_dataset_montage.png" width="1960" height="1196" alt="Eight video frames from different suturing recordings, each above its manual annotation with coloured masks and keypoints." loading="lazy" decoding="async">
+  <figcaption>Examples from the dataset: video frames (top) and their annotations (bottom).</figcaption>
+</figure>
+      <p>Each object class has its own keypoints: tips and joint of the instruments; tip, middle and end of the needle; and the back and fingertips of each hand.</p>
+      <figure class="figure ">
+  <img src="assets/img/visual3_annotated_classes.png" width="2764" height="1518" alt="Six annotated examples, one per object class (scissors, needle holder, tweezers, needle, left hand, right hand), each with its mask, keypoints joined by lines and the keypoint names." loading="lazy" decoding="async">
+  <figcaption>The six annotated object classes and their keypoints.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="band" id="results" aria-labelledby="results-heading">
+    <div class="wrap">
+      <h2 id="results-heading">Current results</h2>
+      <p>On validation videos, the system segments and tracks instruments and hands reliably. Consistently detecting the needle and occluded fingertips is the main remaining challenge.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Capability</th><th scope="col">Result on the validation videos</th></tr>
+          </thead>
+          <tbody>            <tr><th scope="row">Segmentation and tracking of instruments and hands</th><td>Mask AP 88–100 per class</td></tr>            <tr><th scope="row">Needle</th><td>Outline typically within 1–2 pixels of the manual annotation</td></tr>            <tr><th scope="row">Instrument keypoints (tips, joints)</th><td>Typically within 3 pixels of the annotation in full-HD video</td></tr>            <tr><th scope="row">Hand keypoints</th><td>Visible ones typically within 8 pixels; fingertips hidden behind instruments or the other hand are less precise</td></tr>          </tbody>
+        </table>
+      </div>
+      <p class="note">Mask AP is the COCO-style average precision of each object's track over a video. Pixel distances are medians on annotated full-HD frames.</p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="applications" aria-labelledby="applications-heading">
+    <div class="wrap">
+      <h2 id="applications-heading">Applications</h2>
+      <p>Consistent tracks of instruments, needle and hands are a general-purpose representation of surgical video. Applications include:</p>
+      <ul class="cards cards-4">  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-assessment"/></svg></span>
+    <h3>Skill assessment and feedback</h3>
+    <p>Interpretable measurements such as instrument path length, idle time, needle handling and hand coordination.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-phases"/></svg></span>
+    <h3>Surgical phase and action recognition</h3>
+    <p>Object presence, motion and interactions over time as input for segmenting a procedure into phases and steps, for example needle passage and knot tying.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-review"/></svg></span>
+    <h3>Video review and documentation</h3>
+    <p>Indexing recordings so that tutors and surgeons can move directly to relevant moments.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-annotation"/></svg></span>
+    <h3>Annotation support</h3>
+    <p>Model-generated pre-annotations that reduce the manual effort of building datasets for new tasks.</p>
+  </li></ul>
+      <p>For example, the needle's track alone can divide a suturing sequence into phases:</p>
+      <figure class="figure figure-concept">
+  <img src="assets/img/visual5_tracking_concept.png" width="1920" height="1280" alt="The needle&#39;s path over ten seconds drawn on a video frame and coloured by phase, with numbered labels: stitch at the wound, needle pulled out, out of view (a dashed path below the frame) and needle returns, each with its time span." loading="lazy" decoding="async">
+  <figcaption>Concept: phases of a stitch read from the needle&#39;s track.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="band" id="collaboration" aria-labelledby="collaboration-heading">
+    <div class="wrap">
+      <h2 id="collaboration-heading">Working together</h2>
+      <p class="lead">Do you have surgical video and a question you would like it to answer, such as how long each step of a task takes? If so, let's get in touch. Suturing is where we started, but tasks from other procedures, from simulation, the operating room, or minimally invasive surgery are equally welcome.</p>
+      <ul class="cards cards-3 roles">  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-question"/></svg></span>
+    <h3>You</h3>
+    <p>bring the question, the recordings (under an agreed data-protection framework) and the clinical expertise to decide what is worth measuring.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-algorithms"/></svg></span>
+    <h3>We</h3>
+    <p>bring the tracking methods and AI algorithms and adapt them to your task and data.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-together"/></svg></span>
+    <h3>Together</h3>
+    <p>we validate the results against expert assessment and publish the findings jointly.</p>
+  </li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <h2 id="contact-heading">Contact</h2>
+      <ul class="contacts">        <li class="contact">
+          <a class="contact-name" href="https://www.fit.vut.cz/person/isilling/.en">Petr Šilling</a>
+          <a class="contact-email" href="mailto:isilling@fit.vut.cz"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>isilling@fit.vut.cz</span></a>
+        </li>        <li class="contact">
+          <a class="contact-name" href="https://www.fit.vut.cz/person/spanel/.en">Michal Španěl</a>
+          <a class="contact-email" href="mailto:spanel@fit.vut.cz"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>spanel@fit.vut.cz</span></a>
+        </li>      </ul>
+      <p>We would be glad to present the system in more detail and to discuss possible collaboration.</p>
+    </div>
+  </section>
+
+  <section class="band references" aria-labelledby="references-heading">
+    <div class="wrap">
+      <h2 id="references-heading">References</h2>
+      <ol>        <li>Hoffmann H, Funke I, Peters P, et al. AIxSuture: vision-based assessment of open suturing skills. <em>International Journal of Computer Assisted Radiology and Surgery</em> 19(6):1045–1052, 2024. <a href="https://doi.org/10.1007/s11548-024-03093-3">doi:10.1007/s11548-024-03093-3</a></li>        <li>AIxSuture – Open Suturing Dataset. Zenodo. <a href="https://zenodo.org/records/7940583">zenodo.org/records/7940583</a></li>      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Updated 27 November 2026</div>
+</footer>
+
+<script>
+  // Play each clip while it is on screen (muted, looping); leave them paused for readers who prefer reduced motion.
+  (function () {
+    var videos = document.querySelectorAll("video[data-autoplay]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var playing = entry.target.play();
+          if (playing) playing.catch(function () {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    videos.forEach(function (video) { observer.observe(video); });
+  })();
+</script>
+</body>
+</html>
