@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://psilling.github.io/surgical-tracking-demo/assets/img/visual1_hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/css/style.css?v=1374e4a4b6">
+  <link rel="stylesheet" href="assets/css/style.css?v=74df6dc9b3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
@@ -94,12 +94,47 @@
 </header>
 
 <nav class="site-nav" aria-label="Sections">
-  <div class="wrap site-nav-inner">    <a href="#tracking">Tracking</a>    <a href="#dataset">Dataset</a>    <a href="#results">Results</a>    <a href="#applications">Applications</a>    <a href="#collaboration">Working together</a>    <a href="#contact">Contact</a>  </div>
+  <div class="wrap site-nav-inner">    <a href="#applications">Applications</a>    <a href="#tracking">Tracking</a>    <a href="#dataset">Dataset</a>    <a href="#precision">Precision</a>    <a href="#collaboration">Working together</a>    <a href="#contact">Contact</a>  </div>
 </nav>
 
 <main id="main">
   <section class="band intro" aria-label="Introduction">
-    <div class="wrap">      <p class="lead">The AIxSuture project develops automatic tracking of surgical instruments and the surgeon's hands in surgical video. It builds on the earlier AIxSuture study (<a href="https://doi.org/10.1007/s11548-024-03093-3">Hoffmann et al., IJCARS 2024</a>), in which surgeons rated videos of students suturing at Uniklinik RWTH Aachen using Objective Structured Assessment of Technical Skills (OSATS).</p>      <p>Our current work replaces direct OSATS prediction with explicit motion tracking of the instruments, needle and hands, which can be related to specific OSATS categories such as time and motion or instrument handling. Tracking also supports other analyses such as phase recognition.</p>      <p>We have built an annotated video dataset from the AIxSuture recordings and a tracking model trained on it. We are looking for clinical partners who want to analyse their own recordings, in suturing or in other open or minimally invasive tasks.</p>      <ul class="affiliations" aria-label="Affiliations">        <li><a href="https://www.fit.vut.cz/.en"><img src="assets/logo/FIT_BUT_Logo.svg" width="642" height="132" alt="Faculty of Information Technology, Brno University of Technology"></a></li>        <li><a href="https://www.ukaachen.de/"><img src="assets/logo/Universit%C3%A4tsklinikum_Aachen_Logo.svg" width="801" height="234" alt="Uniklinik RWTH Aachen"></a></li>      </ul>
+    <div class="wrap">
+      <p class="lead">The AIxSuture project develops automatic tracking of surgical instruments and the surgeon's hands in surgical video. It builds on the earlier AIxSuture study (<a href="https://doi.org/10.1007/s11548-024-03093-3">Hoffmann et al., IJCARS 2024</a>), in which surgeons rated videos of students suturing at Uniklinik RWTH Aachen using Objective Structured Assessment of Technical Skills (OSATS).</p>
+      <figure class="figure video-pair">
+        <div class="video-grid">          <video src="assets/video/visual2a_tracking_clip.mp4" poster="assets/img/visual2a_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="First validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>          <video src="assets/video/visual2b_tracking_clip.mp4" poster="assets/img/visual2b_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="Second validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>        </div>
+        <figcaption>Model output on two validation videos.</figcaption>
+      </figure>
+      <ul class="affiliations" aria-label="Affiliations">        <li><a href="https://www.fit.vut.cz/.en"><img src="assets/logo/FIT_BUT_Logo.svg" width="642" height="132" alt="Faculty of Information Technology, Brno University of Technology"></a></li>        <li><a href="https://www.ukaachen.de/"><img src="assets/logo/Universit%C3%A4tsklinikum_Aachen_Logo.svg" width="801" height="234" alt="Uniklinik RWTH Aachen"></a></li>      </ul>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="applications" aria-labelledby="applications-heading">
+    <div class="wrap">
+      <h2 id="applications-heading">Applications</h2>
+      <p class="lead">Do you need to analyse surgical video automatically? Consistent tracks of instruments, needle and hands are a general-purpose representation that supports tasks such as:</p>
+      <ul class="cards cards-4">  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-assessment"/></svg></span>
+    <h3>Skill assessment and feedback</h3>
+    <p>Quantify performance with interpretable measures such as instrument path length, idle time, needle handling and hand coordination.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-phases"/></svg></span>
+    <h3>Surgical phase and action recognition</h3>
+    <p>Segment a procedure into phases and steps, such as needle passage and knot tying, from object presence, motion and interactions over time.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-review"/></svg></span>
+    <h3>Video review and documentation</h3>
+    <p>Index recordings so that tutors and surgeons can move directly to relevant moments.</p>
+  </li>  <li class="card">
+    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-annotation"/></svg></span>
+    <h3>Annotation support</h3>
+    <p>Reduce the manual effort of building datasets for new tasks with model-generated pre-annotations.</p>
+  </li></ul>
+      <p>For example, the needle's track alone can divide a suturing sequence into phases:</p>
+      <figure class="figure figure-concept">
+  <img src="assets/img/visual5_tracking_concept.png" width="1920" height="1280" alt="The needle&#39;s path over ten seconds drawn on a video frame and coloured by phase, with numbered labels: stitch at the wound, needle pulled out, out of view (a dashed path below the frame) and needle returns, each with its time span." loading="lazy" decoding="async">
+  <figcaption>Concept: phases of a stitch read from the needle&#39;s track.</figcaption>
+</figure>
     </div>
   </section>
 
@@ -127,10 +162,6 @@
   <img src="assets/img/visual1_hero.png" width="3200" height="969" alt="A video frame of a suturing exercise on a practice pad, and the same frame with the model&#39;s coloured outlines, keypoints and labels on the scissors, needle holder, tweezers, needle and both hands." loading="lazy" decoding="async">
   <figcaption>Input frame (left) and model output (right): instruments, needle and hands are segmented, their keypoints localised and their identities tracked.</figcaption>
 </figure>
-      <figure class="figure video-pair">
-        <div class="video-grid">          <video src="assets/video/visual2a_tracking_clip.mp4" poster="assets/img/visual2a_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="First validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>          <video src="assets/video/visual2b_tracking_clip.mp4" poster="assets/img/visual2b_tracking_clip_poster.jpg" width="1920" height="1080" aria-label="Second validation video: model output over 10 seconds of suturing." muted loop playsinline controls preload="metadata" data-autoplay></video>        </div>
-        <figcaption>Model output on two validation videos.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -150,9 +181,9 @@
     </div>
   </section>
 
-  <section class="band" id="results" aria-labelledby="results-heading">
+  <section class="band" id="precision" aria-labelledby="precision-heading">
     <div class="wrap">
-      <h2 id="results-heading">Current results</h2>
+      <h2 id="precision-heading">Current tracking system precision</h2>
       <p>On validation videos, the system segments and tracks instruments and hands reliably. Consistently detecting the needle and occluded fingertips is the main remaining challenge.</p>
       <div class="table-wrap">
         <table>
@@ -166,36 +197,7 @@
     </div>
   </section>
 
-  <section class="band band-alt" id="applications" aria-labelledby="applications-heading">
-    <div class="wrap">
-      <h2 id="applications-heading">Applications</h2>
-      <p>Consistent tracks of instruments, needle and hands are a general-purpose representation of surgical video. Applications include:</p>
-      <ul class="cards cards-4">  <li class="card">
-    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-assessment"/></svg></span>
-    <h3>Skill assessment and feedback</h3>
-    <p>Interpretable measurements such as instrument path length, idle time, needle handling and hand coordination.</p>
-  </li>  <li class="card">
-    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-phases"/></svg></span>
-    <h3>Surgical phase and action recognition</h3>
-    <p>Object presence, motion and interactions over time as input for segmenting a procedure into phases and steps, for example needle passage and knot tying.</p>
-  </li>  <li class="card">
-    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-review"/></svg></span>
-    <h3>Video review and documentation</h3>
-    <p>Indexing recordings so that tutors and surgeons can move directly to relevant moments.</p>
-  </li>  <li class="card">
-    <span class="card-icon"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-annotation"/></svg></span>
-    <h3>Annotation support</h3>
-    <p>Model-generated pre-annotations that reduce the manual effort of building datasets for new tasks.</p>
-  </li></ul>
-      <p>For example, the needle's track alone can divide a suturing sequence into phases:</p>
-      <figure class="figure figure-concept">
-  <img src="assets/img/visual5_tracking_concept.png" width="1920" height="1280" alt="The needle&#39;s path over ten seconds drawn on a video frame and coloured by phase, with numbered labels: stitch at the wound, needle pulled out, out of view (a dashed path below the frame) and needle returns, each with its time span." loading="lazy" decoding="async">
-  <figcaption>Concept: phases of a stitch read from the needle&#39;s track.</figcaption>
-</figure>
-    </div>
-  </section>
-
-  <section class="band" id="collaboration" aria-labelledby="collaboration-heading">
+  <section class="band band-alt" id="collaboration" aria-labelledby="collaboration-heading">
     <div class="wrap">
       <h2 id="collaboration-heading">Working together</h2>
       <p class="lead">Do you have surgical video and a question you would like it to answer, such as how long each step of a task takes? If so, let's get in touch. Suturing is where we started, but tasks from other procedures, from simulation, the operating room, or minimally invasive surgery are equally welcome.</p>
@@ -215,7 +217,7 @@
     </div>
   </section>
 
-  <section class="band band-alt" id="contact" aria-labelledby="contact-heading">
+  <section class="band" id="contact" aria-labelledby="contact-heading">
     <div class="wrap">
       <h2 id="contact-heading">Contact</h2>
       <ul class="contacts">        <li class="contact">
@@ -229,7 +231,7 @@
     </div>
   </section>
 
-  <section class="band references" aria-labelledby="references-heading">
+  <section class="band band-alt references" aria-labelledby="references-heading">
     <div class="wrap">
       <h2 id="references-heading">References</h2>
       <ol>        <li>Hoffmann H, Funke I, Peters P, et al. AIxSuture: vision-based assessment of open suturing skills. <em>International Journal of Computer Assisted Radiology and Surgery</em> 19(6):1045–1052, 2024. <a href="https://doi.org/10.1007/s11548-024-03093-3">doi:10.1007/s11548-024-03093-3</a></li>        <li>AIxSuture – Open Suturing Dataset. Zenodo. <a href="https://zenodo.org/records/7940583">zenodo.org/records/7940583</a></li>      </ol>
@@ -238,7 +240,7 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">Updated 27 November 2026</div>
+  <div class="wrap">Updated 30 November 2026</div>
 </footer>
 
 <script>

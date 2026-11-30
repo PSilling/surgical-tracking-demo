@@ -217,14 +217,14 @@ h2::before {
   margin: 0 0 1em;
 }
 
-/* Affiliation logos, right below the introduction: each centred in one half of the content width, FIT BUT first */
+/* Affiliation logos below the introduction's clips (which separate them from the text): each centred in one half of
+   the content width, FIT BUT first */
 
 .affiliations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 36px 0 0;
-  padding: 32px 0 0;
-  border-top: 1px solid var(--line);
+  margin: 48px 0 0;
+  padding: 0;
   list-style: none;
 }
 
